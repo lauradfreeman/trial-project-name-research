@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project Title | Research Infographics</title>
+<meta name="description" content="Plain-language summaries of our research findings. View, download and cite each infographic, and read the full article.">
+
+<!-- SOCIAL PREVIEW (LinkedIn, Facebook, etc.). Replace the URLs once the page is live.
+     og:image should be a 1200 x 630 PNG/JPG hosted at a full https:// address. -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Project Title | Research Infographics">
+<meta property="og:description" content="Plain-language summaries of our research findings.">
+<meta property="og:image" content="https://REPLACE-ME/images/social-preview.png">
+<meta property="og:url" content="https://REPLACE-ME/">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+
+<style>
+  /* ---------- Design tokens (sampled from the slide deck) ---------- */
+  :root{
+    --bg:#161a1d;          /* charcoal background */
+    --bg-raise:#1e2327;    /* slightly lighter panels */
+    --cyan:#2ef0f0;
+    --pink:#f92e57;
+    --road:#d9d9d9;        /* light grey used for the road graphic */
+    --white:#ffffff;
+    --ink:#161a1d;
+    --muted:#aab3b8;
+    --radius:18px;
+    --font:'Bricolage Grotesque',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+    --script:'Mrs Saint Delafield','Brush Script MT',cursive;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--white);
+    font-family:var(--font);font-size:1.0625rem;line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;display:block}
+  a{color:inherit}
+  :focus-visible{outline:3px solid var(--cyan);outline-offset:3px;border-radius:6px}
+  .wrap{width:min(1120px,92vw);margin-inline:auto}
+  .skip{position:absolute;left:-999px;top:8px;background:var(--cyan);color:var(--ink);padding:.6rem 1rem;border-radius:8px;z-index:10;font-weight:700}
+  .skip:focus{left:8px}
+
+  /* ---------- Shared bits ---------- */
+  .eyebrow{color:var(--cyan);font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:.85rem;margin:0 0 .75rem}
+  h1,h2,h3{line-height:1.12;margin:0}
+  h2{font-size:clamp(1.9rem,4vw,2.75rem);color:var(--cyan);font-weight:600;letter-spacing:-.01em}
+  .script{font-family:var(--script);font-weight:400;color:var(--white);font-size:1.7em;line-height:.8;letter-spacing:0}
+  .section{padding:clamp(3.5rem,8vw,6rem) 0;position:relative}
+  .section-head{max-width:46rem;margin-bottom:2.5rem}
+  .section-head p{color:var(--muted);margin:.9rem 0 0}
+
+  /* ---------- Hero ---------- */
+  .hero{position:relative;overflow:hidden;padding:clamp(4rem,10vw,7.5rem) 0 clamp(4rem,9vw,6.5rem);text-align:center}
+  .ring{position:absolute;border-radius:50%;border-style:solid;border-color:transparent;pointer-events:none}
+  .ring.tr{width:260px;height:260px;top:-130px;right:-60px;border-width:26px;border-bottom-color:var(--pink);border-left-color:var(--cyan);transform:rotate(-20deg)}
+  .ring.bl{width:300px;height:300px;bottom:-150px;left:-90px;border-width:30px;border-top-color:var(--cyan);border-right-color:var(--pink);transform:rotate(15deg)}
+  .hero h1{
+    font-size:clamp(2.2rem,6vw,4.1rem);font-weight:600;color:var(--pink);
+    max-width:20ch;margin:0 auto 1.4rem;letter-spacing:-.02em;
+    text-shadow:3px 3px 0 rgba(46,240,240,.55);
+  }
+  .hero .lede{max-width:40rem;margin:0 auto;font-size:clamp(1.05rem,2vw,1.25rem);color:#e8eef0}
+  .hero .meta{margin:1.8rem auto 0;color:var(--muted);font-size:.95rem}
+  .hero .meta strong{color:var(--white);font-weight:600}
+  .cta-row{display:flex;gap:.9rem;justify-content:center;flex-wrap:wrap;margin-top:2.2rem}
+
+  /* ---------- Buttons ---------- */
+  .btn{
+    display:inline-flex;align-items:center;gap:.5rem;text-decoration:none;cursor:pointer;
+    font-family:inherit;font-weight:800;font-size:1.15rem;line-height:1;
+    padding:.95rem 1.5rem;border-radius:12px;border:0;transition:transform .15s ease,filter .15s ease;
+  }
+  .btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
+  .btn-cyan{background:var(--cyan);color:var(--ink)}
+  .btn-pink{background:var(--pink);color:var(--white)}
+  .btn-ghost{background:transparent;color:var(--white);box-shadow:inset 0 0 0 2px rgba(255,255,255,.35)}
+  .btn-ghost:hover{box-shadow:inset 0 0 0 2px var(--cyan);color:var(--cyan)}
+  .btn.sm{font-size:1rem;padding:.75rem 1.05rem;border-radius:10px}
+
+  /* ---------- About: iceberg + hex points ---------- */
+  .about-grid{display:grid;grid-template-columns:minmax(180px,300px) 1fr;gap:clamp(1.5rem,5vw,4rem);align-items:center}
+  .iceberg{width:100%;height:auto;filter:drop-shadow(0 18px 30px rgba(46,240,240,.12))}
+  .points{display:grid;gap:1.1rem}
+  .point{display:flex;gap:1.1rem;align-items:flex-start;background:var(--white);color:var(--ink);padding:1.1rem 1.3rem;border-radius:14px}
+  .hex{
+    flex:0 0 54px;height:60px;background:var(--cyan);color:var(--ink);font-weight:800;font-size:.85rem;
+    display:grid;place-items:center;text-align:center;line-height:1;
+    clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);
+  }
+  .point h3{font-size:1.1rem;margin:.05rem 0 .15rem}
+  .point p{margin:0;font-size:.98rem;color:#3a4247}
+
+  /* ---------- Road divider (nod to the road graphic in the slides) ---------- */
+  .road{display:block;width:100%;height:auto;margin:0}
+
+  /* ---------- Infographic cards ---------- */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:1.75rem}
+  .card{
+    background:var(--white);color:var(--ink);border-radius:var(--radius);overflow:hidden;
+    display:flex;flex-direction:column;box-shadow:0 14px 40px rgba(0,0,0,.35);
+    transition:transform .2s ease;
+  }
+  .card:hover{transform:translateY(-4px)}
+  .thumb{display:block;background:#eef2f3;aspect-ratio:4/5;overflow:hidden;border-bottom:6px solid var(--cyan)}
+  .card:nth-child(even) .thumb{border-bottom-color:var(--pink)}
+  .thumb img{width:100%;height:100%;object-fit:cover}
+  .card-body{padding:1.35rem 1.4rem 1.5rem;display:flex;flex-direction:column;gap:.85rem;flex:1}
+  .tag{align-self:flex-start;background:var(--pink);color:var(--white);font-weight:800;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;padding:.3rem .7rem;border-radius:8px}
+  .card h3{font-size:1.35rem;font-weight:800}
+  .card p{margin:0;color:#3a4247;font-size:1rem}
+  .actions{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:auto;padding-top:.4rem}
+  .card .btn-ghost{color:var(--ink);box-shadow:inset 0 0 0 2px #c9d1d4}
+  .card .btn-ghost:hover{color:var(--ink);box-shadow:inset 0 0 0 2px var(--pink)}
+  .cite-box{display:none;background:#f1f4f5;border-radius:10px;padding:.8rem .9rem;font-size:.9rem;color:#2c3338}
+  .cite-box.open{display:block}
+
+  /* ---------- Reuse + footer ---------- */
+  .reuse{background:var(--bg-raise);border-radius:var(--radius);padding:clamp(1.5rem,4vw,2.5rem);display:grid;gap:1.5rem;grid-template-columns:1fr 1fr}
+  .reuse h3{color:var(--pink);font-size:1.4rem;margin-bottom:.5rem}
+  .reuse p{margin:0;color:#d5dcdf}
+  footer{padding:3rem 0 3.5rem;color:var(--muted);font-size:.95rem;border-top:1px solid rgba(255,255,255,.1)}
+  footer .row{display:flex;justify-content:space-between;gap:1.5rem;flex-wrap:wrap}
+  footer strong{color:var(--white)}
+  .thanks{font-size:clamp(2.2rem,6vw,3.4rem);font-weight:800;color:var(--white);text-shadow:3px 3px 0 var(--pink),-3px -3px 0 var(--cyan);margin:0 0 1.2rem}
+
+  @media (max-width:760px){
+    .about-grid{grid-template-columns:1fr}
+    .iceberg{max-width:220px;margin-inline:auto}
+    .reuse{grid-template-columns:1fr}
+    .ring.tr{width:150px;height:150px;border-width:16px;top:-95px;right:-50px}
+    .ring.bl{width:190px;height:190px;border-width:20px;bottom:-95px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .btn,.card{transition:none}
+    .btn:hover,.card:hover{transform:none}
+  }
+</style>
+</head>
+
+<body>
+<a class="skip" href="#infographics">Skip to the infographics</a>
+
+<!-- =================== HERO =================== -->
+<header class="hero">
+  <span class="ring tr" aria-hidden="true"></span>
+  <span class="ring bl" aria-hidden="true"></span>
+  <div class="wrap">
+    <p class="eyebrow">Research infographics</p>
+    <!-- EDIT: project title -->
+    <h1>Your Project Title Goes Here: Plain-Language Findings</h1>
+    <!-- EDIT: one-sentence summary of the research -->
+    <p class="lede">What we found, in <span class="script">plain language</span>. Browse the infographics, download them for your own use, and follow the links to the full articles.</p>
+    <!-- EDIT: team, institution, funder -->
+    <p class="meta"><strong>Principal Investigator Name</strong> · University of Ottawa · Funded by <strong>Funder Name</strong></p>
+    <div class="cta-row">
+      <a class="btn btn-cyan" href="#infographics">View the infographics</a>
+      <a class="btn btn-ghost" href="#reuse">Reuse &amp; cite</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- =================== ABOUT =================== -->
+<section class="section" id="about" aria-labelledby="about-h">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">About the research</p>
+      <h2 id="about-h">The short version</h2>
+      <!-- EDIT: 1-2 sentences of context -->
+      <p>A brief introduction to the research question and why it matters, written for people outside the field.</p>
+    </div>
+
+    <div class="about-grid">
+      <!-- Faceted iceberg motif from the slides (decorative) -->
+      <svg class="iceberg" viewBox="0 0 240 300" role="img" aria-label="Decorative faceted iceberg graphic">
+        <polygon points="60,70 112,12 150,58 205,40 190,105 70,105" fill="#c3eef0"/>
+        <polygon points="112,12 150,58 128,72 96,46" fill="#e4f8f9"/>
+        <polygon points="60,70 96,46 128,72 70,105" fill="#9fe3e6"/>
+        <polygon points="205,40 190,105 150,58" fill="#8bdde0"/>
+        <polygon points="70,105 190,105 200,150 52,150" fill="#4ccfd3"/>
+        <polygon points="52,150 200,150 190,198 62,198" fill="#2ab5ba"/>
+        <polygon points="62,198 190,198 168,246 92,252" fill="#168c94"/>
+        <polygon points="92,252 168,246 128,292" fill="#0b6a74"/>
+      </svg>
+
+      <div class="points">
+        <!-- EDIT: key points / aims / findings (add or remove blocks as needed) -->
+        <div class="point"><span class="hex" aria-hidden="true">01</span><div><h3>Key point one</h3><p>One or two plain sentences describing the first main idea, aim or finding.</p></div></div>
+        <div class="point"><span class="hex" aria-hidden="true">02</span><div><h3>Key point two</h3><p>One or two plain sentences describing the second main idea, aim or finding.</p></div></div>
+        <div class="point"><span class="hex" aria-hidden="true">03</span><div><h3>Key point three</h3><p>One or two plain sentences describing the third main idea, aim or finding.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Road divider -->
+<svg class="road" viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+  <path d="M0,60 C180,10 330,92 520,52 C720,8 880,86 1200,30 L1200,90 L0,90 Z" fill="#d9d9d9"/>
+  <path d="M0,66 C180,16 330,98 520,58 C720,14 880,92 1200,36" fill="none" stroke="#161a1d" stroke-opacity=".35" stroke-width="2" stroke-dasharray="14 12"/>
+</svg>
+
+<!-- =================== INFOGRAPHICS =================== -->
+<section class="section" id="infographics" aria-labelledby="ig-h" style="padding-top:clamp(3rem,7vw,5rem)">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Knowledge translation</p>
+      <h2 id="ig-h">The infographics</h2>
+      <p>Each infographic summarises one article. Download it, share it, or read the full paper.</p>
+    </div>
+
+    <div class="grid">
+
+      <!-- ============ CARD TEMPLATE: copy this whole <article> for each infographic ============ -->
+      <article class="card">
+        <!-- EDIT: src = image file in the images/ folder; alt = describe the infographic for screen readers -->
+        <a class="thumb" href="#" aria-label="Open infographic 1 (replace link)">
+          <img src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 500'%3E%3Crect width='400' height='500' fill='%23eef2f3'/%3E%3Cg fill='none' stroke='%232ab5ba' stroke-width='4' stroke-dasharray='12 10'%3E%3Crect x='30' y='30' width='340' height='440' rx='18'/%3E%3C/g%3E%3Ctext x='200' y='255' font-family='sans-serif' font-size='22' font-weight='700' fill='%23161a1d' text-anchor='middle'%3EInfographic preview%3C/text%3E%3Ctext x='200' y='285' font-family='sans-serif' font-size='16' fill='%23586369' text-anchor='middle'%3Ereplace with images/your-file.png%3C/text%3E%3C/svg%3E"
+               alt="Replace with a description of what this infographic shows" width="400" height="500">
+        </a>
+        <div class="card-body">
+          <span class="tag">Infographic 1</span>
+          <h3>Infographic title goes here</h3>
+          <p>A one- or two-sentence takeaway in plain language that tells people why they should open it.</p>
+          <div class="actions">
+            <!-- EDIT: link each button to a DOI (https://doi.org/...) -->
+            <a class="btn btn-cyan sm" href="#" download>Download</a>
+            <a class="btn btn-pink sm" href="#">Read the article</a>
+            <button class="btn btn-ghost sm" type="button" aria-expanded="false" data-cite>Cite</button>
+          </div>
+          <!-- EDIT: citation text shown when "Cite" is pressed -->
+          <div class="cite-box" role="region" aria-label="Citation">
+            Surname, A., &amp; Surname, B. (2026). <em>Infographic title</em> [Infographic]. University of Ottawa. https://doi.org/10.0000/REPLACE-ME
+          </div>
+        </div>
+      </article>
+      <!-- ============ END CARD TEMPLATE ============ -->
+
+      <article class="card">
+        <a class="thumb" href="#" aria-label="Open infographic 2 (replace link)">
+          <img src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 500'%3E%3Crect width='400' height='500' fill='%23eef2f3'/%3E%3Cg fill='none' stroke='%23f92e57' stroke-width='4' stroke-dasharray='12 10'%3E%3Crect x='30' y='30' width='340' height='440' rx='18'/%3E%3C/g%3E%3Ctext x='200' y='255' font-family='sans-serif' font-size='22' font-weight='700' fill='%23161a1d' text-anchor='middle'%3EInfographic preview%3C/text%3E%3Ctext x='200' y='285' font-family='sans-serif' font-size='16' fill='%23586369' text-anchor='middle'%3Ereplace with images/your-file.png%3C/text%3E%3C/svg%3E"
+               alt="Replace with a description of what this infographic shows" width="400" height="500">
+        </a>
+        <div class="card-body">
+          <span class="tag">Infographic 2</span>
+          <h3>Infographic title goes here</h3>
+          <p>A one- or two-sentence takeaway in plain language that tells people why they should open it.</p>
+          <div class="actions">
+            <a class="btn btn-cyan sm" href="#" download>Download</a>
+            <a class="btn btn-pink sm" href="#">Read the article</a>
+            <button class="btn btn-ghost sm" type="button" aria-expanded="false" data-cite>Cite</button>
+          </div>
+          <div class="cite-box" role="region" aria-label="Citation">
+            Surname, A., &amp; Surname, B. (2026). <em>Infographic title</em> [Infographic]. University of Ottawa. https://doi.org/10.0000/REPLACE-ME
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <a class="thumb" href="#" aria-label="Open infographic 3 (replace link)">
+          <img src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 500'%3E%3Crect width='400' height='500' fill='%23eef2f3'/%3E%3Cg fill='none' stroke='%232ab5ba' stroke-width='4' stroke-dasharray='12 10'%3E%3Crect x='30' y='30' width='340' height='440' rx='18'/%3E%3C/g%3E%3Ctext x='200' y='255' font-family='sans-serif' font-size='22' font-weight='700' fill='%23161a1d' text-anchor='middle'%3EInfographic preview%3C/text%3E%3Ctext x='200' y='285' font-family='sans-serif' font-size='16' fill='%23586369' text-anchor='middle'%3Ereplace with images/your-file.png%3C/text%3E%3C/svg%3E"
+               alt="Replace with a description of what this infographic shows" width="400" height="500">
+        </a>
+        <div class="card-body">
+          <span class="tag">Infographic 3</span>
+          <h3>Infographic title goes here</h3>
+          <p>A one- or two-sentence takeaway in plain language that tells people why they should open it.</p>
+          <div class="actions">
+            <a class="btn btn-cyan sm" href="#" download>Download</a>
+            <a class="btn btn-pink sm" href="#">Read the article</a>
+            <button class="btn btn-ghost sm" type="button" aria-expanded="false" data-cite>Cite</button>
+          </div>
+          <div class="cite-box" role="region" aria-label="Citation">
+            Surname, A., &amp; Surname, B. (2026). <em>Infographic title</em> [Infographic]. University of Ottawa. https://doi.org/10.0000/REPLACE-ME
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- =================== REUSE =================== -->
+<section class="section" id="reuse" aria-labelledby="reuse-h" style="padding-top:0">
+  <div class="wrap">
+    <div class="reuse">
+      <div>
+        <h3 id="reuse-h">Free to share</h3>
+        <!-- EDIT: confirm the licence you chose when depositing -->
+        <p>These infographics are shared under a <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">Creative Commons Attribution 4.0 licence (CC BY 4.0)</a>. You may share and adapt them, including in presentations and on social media, as long as you credit the authors.</p>
+      </div>
+      <div>
+        <h3>Permanent copies</h3>
+        <!-- EDIT: link to the repository record (uO Research / Zenodo) -->
+        <p>Every infographic is archived in a research repository with a permanent link (DOI), so these links will keep working. <a href="#">View the archive collection</a>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- =================== FOOTER =================== -->
+<footer>
+  <div class="wrap">
+    <p class="thanks">Thank you!</p>
+    <div class="row">
+      <div>
+        <!-- EDIT: acknowledgement + contact -->
+        <p><strong>Funding:</strong> This research was funded by Funder Name (Grant No. 000000).</p>
+        <p><strong>Contact:</strong> <a href="mailto:name@uottawa.ca">name@uottawa.ca</a></p>
+      </div>
+      <div>
+        <p>University of Ottawa · Research team name</p>
+        <p>Last updated: December 2026</p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // "Cite" buttons show / hide the citation text beneath each card.
+  document.querySelectorAll('[data-cite]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var box = btn.closest('.card-body').querySelector('.cite-box');
+      var open = box.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+</script>
+</body>
+</html>
